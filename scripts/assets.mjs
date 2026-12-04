@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';
+const images={hero:'photo-1503376780353-7e6692767b70',car:'photo-1492144534655-ae79c964c9d7',wash:'photo-1607860108855-64acf2078ed9',interior:'photo-1661993745460-c16e6a83b718',detail:'photo-1503376780353-7e6692767b70',fleet:'photo-1486496572940-2bb2341fdbdf'};
+await Promise.all(Object.entries(images).map(async([name,id])=>{const url=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${name==='hero'?1920:1000}&q=82`;const r=await fetch(url);if(!r.ok)throw new Error(`${name} ${r.status}`);await fs.writeFile(`public/assets/${name}.jpg`,Buffer.from(await r.arrayBuffer()));console.log(name,r.status)}));
+const css=await fetch('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap',{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'}}).then(r=>r.text());
+const url=[...css.matchAll(/url\((https:[^)]+)\)/g)].at(-1)?.[1];if(url){const r=await fetch(url);await fs.writeFile('public/assets/inter.woff2',Buffer.from(await r.arrayBuffer()));console.log('font downloaded');}
